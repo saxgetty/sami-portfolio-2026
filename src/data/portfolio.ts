@@ -52,7 +52,7 @@ export const projects: {
 		name: 'Portfolio Website',
 		about: 'Creative portfolio showcasing work and skills.',
 		tech: ['Vue.js', 'Tailwind', 'TypeScript'],
-		href: 'https://github.com/saxgetty/sami-portfolio-2023',
+		href: 'https://github.com/saxgetty/sami-portfolio-2026',
 		art: 'site',
 	},
 	{
