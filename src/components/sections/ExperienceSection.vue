@@ -1,104 +1,104 @@
 <script setup lang="ts">
-import { BriefcaseIcon, WrenchScrewdriverIcon } from '@heroicons/vue/24/outline'
+	import { jobs, skills } from '@/data/portfolio'
+	import DaisyFlower from '../art/DaisyFlower.vue'
+	import WaveBlooms from '../art/WaveBlooms.vue'
+	import WaveEdge from '../art/WaveEdge.vue'
+
+	const petals = ['var(--sun)', 'var(--pink)', 'var(--tangerine)']
 </script>
 
 <template>
-	<section id="experience" class="md:h-full md:min-h-0 md:overflow-y-auto bg-paper relative px-6 py-12 overflow-hidden">
-		<div class="max-w-5xl mx-auto relative z-10 md:h-full flex md:items-center">
-			<div class="w-full">
-				<!-- Header -->
-				<div class="text-center mb-10">
-					<div class="flex justify-center mb-4">
-						<span class="w-14 h-14 rounded-full bg-marigold flex items-center justify-center">
-							<BriefcaseIcon class="w-7 h-7 text-ink" />
-						</span>
-					</div>
-					<h2 class="text-5xl md:text-7xl font-bold text-ink">Experience</h2>
+	<section id="experience" class="band band-experience" aria-labelledby="experience-title">
+		<WaveEdge shape="ground" />
+		<WaveBlooms
+			:flowers="[
+				{ x: 7, y: 1, big: true, petal: 'cream', middle: 'tangerine' },
+				{ x: 15, y: 1.3, petal: 'pink', middle: 'rust' },
+				{ x: 86, y: 1.35, petal: 'sun', middle: 'rust' },
+				{ x: 93, y: 1.1, big: true, petal: 'pink', middle: 'tangerine' },
+			]" />
+		<div class="wrap">
+			<h2 id="experience-title" class="band-title">Experience</h2>
+			<div class="columns">
+				<div>
+					<h3 class="text-3xl text-accent">Work history</h3>
+					<!-- role="list" keeps list semantics in Safari when bullets are removed -->
+					<ol role="list" class="mt-8">
+						<li v-for="(job, i) in jobs" :key="job.company" class="job">
+							<svg class="stem" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+								<path
+									d="M20 0 C 45 33 -5 67 20 100"
+									fill="none"
+									stroke="#8a9a45"
+									stroke-width="6"
+									vector-effect="non-scaling-stroke" />
+							</svg>
+							<DaisyFlower class="bloom" :petal="petals[i % petals.length]" middle="var(--cream)" />
+							<div class="pb-12">
+								<h4 class="text-2xl font-bold leading-tight">{{ job.title }}</h4>
+								<p class="mt-1 text-xl">{{ job.company }}</p>
+								<p class="mt-1">{{ job.from }} to {{ job.to === 'Present' ? 'present' : job.to }}</p>
+							</div>
+						</li>
+					</ol>
 				</div>
-				
-				<div class="flex justify-center">
-				<div class="inline-flex flex-col lg:flex-row gap-12 lg:gap-16">
-					<!-- Timeline -->
-					<div>
-						<div class="flex items-center gap-3 mb-6">
-							<span class="w-8 h-8 rounded-full bg-marigold flex items-center justify-center flex-shrink-0">
-								<BriefcaseIcon class="w-4 h-4 text-ink" />
-							</span>
-							<h3 class="text-xl font-bold text-ink">Work History</h3>
-						</div>
-						
-						<div class="pl-11 space-y-4">
-							<div class="flex gap-4 items-start">
-								<div class="w-3 h-3 rounded-full bg-forest border-2 border-cocoa mt-1.5 flex-shrink-0"></div>
-								<div>
-									<div class="text-lg font-bold text-ink">Senior Quality Engineer I</div>
-									<div class="text-base text-ink/80">Allocate</div>
-									<div class="text-xs text-ink/60">2024 – Present</div>
-								</div>
-							</div>
-							<div class="flex gap-4 items-start">
-								<div class="w-3 h-3 rounded-full bg-cocoa border-2 border-cocoa mt-1.5 flex-shrink-0"></div>
-								<div>
-									<div class="text-lg font-bold text-ink">QA Engineer</div>
-									<div class="text-base text-ink/80">Binance.US</div>
-									<div class="text-xs text-ink/60">2022 – 2023</div>
-								</div>
-							</div>
-							<div class="flex gap-4 items-start">
-								<div class="w-3 h-3 rounded-full bg-cocoa border-2 border-cocoa mt-1.5 flex-shrink-0"></div>
-								<div>
-									<div class="text-lg font-bold text-ink">QC Specialist</div>
-									<div class="text-base text-ink/80">Freedom Forever</div>
-									<div class="text-xs text-ink/60">2019 – 2022</div>
-								</div>
-							</div>
-						</div>
+
+				<div>
+					<h3 class="text-3xl text-accent">Skills &amp; tools</h3>
+					<div v-for="s in skills" :key="s.group" class="mt-8">
+						<h4 class="text-xl font-bold">{{ s.group }}</h4>
+						<ul role="list" class="skill-row">
+							<li v-for="item in s.items" :key="item">{{ item }}</li>
+						</ul>
 					</div>
-					
-					<!-- Skills -->
-					<div>
-						<div class="flex items-center gap-3 mb-6">
-							<span class="w-8 h-8 rounded-full bg-marigold flex items-center justify-center flex-shrink-0">
-								<WrenchScrewdriverIcon class="w-4 h-4 text-ink" />
-							</span>
-							<h3 class="text-xl font-bold text-ink">Skills & Tools</h3>
-						</div>
-						
-						<div class="space-y-6 pl-11">
-							<div>
-								<h4 class="text-sm font-bold text-ink/60 uppercase tracking-wide mb-3">Languages</h4>
-								<div class="flex flex-wrap gap-2">
-									<span class="badge badge-lg rounded-full bg-forest text-white border-2 border-cocoa px-4 py-3">JavaScript</span>
-									<span class="badge badge-lg rounded-full bg-forest text-white border-2 border-cocoa px-4 py-3">TypeScript</span>
-									<span class="badge badge-lg rounded-full bg-forest text-white border-2 border-cocoa px-4 py-3">Python</span>
-									<span class="badge badge-lg rounded-full bg-forest text-white border-2 border-cocoa px-4 py-3">HTML/CSS</span>
-								</div>
-							</div>
-							
-							<div>
-								<h4 class="text-sm font-bold text-ink/60 uppercase tracking-wide mb-3">Frameworks</h4>
-								<div class="flex flex-wrap gap-2">
-									<span class="badge badge-lg rounded-full bg-sky text-white border-2 border-cocoa px-4 py-3">Vue.js</span>
-									<span class="badge badge-lg rounded-full bg-sky text-white border-2 border-cocoa px-4 py-3">React</span>
-									<span class="badge badge-lg rounded-full bg-sky text-white border-2 border-cocoa px-4 py-3">Node.js</span>
-									<span class="badge badge-lg rounded-full bg-sky text-white border-2 border-cocoa px-4 py-3">Tailwind</span>
-								</div>
-							</div>
-							
-							<div>
-								<h4 class="text-sm font-bold text-ink/60 uppercase tracking-wide mb-3">Testing & Tools</h4>
-								<div class="flex flex-wrap gap-2">
-									<span class="badge badge-lg rounded-full bg-coral text-white border-2 border-cocoa px-4 py-3">Cypress</span>
-									<span class="badge badge-lg rounded-full bg-coral text-white border-2 border-cocoa px-4 py-3">Playwright</span>
-									<span class="badge badge-lg rounded-full bg-coral text-white border-2 border-cocoa px-4 py-3">Jest</span>
-									<span class="badge badge-lg rounded-full bg-coral text-white border-2 border-cocoa px-4 py-3">Git</span>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
 				</div>
 			</div>
 		</div>
 	</section>
 </template>
+
+<style scoped>
+	.columns {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+		gap: 3rem clamp(3rem, 8vw, 7rem);
+		margin-top: 3.5rem;
+	}
+	.job {
+		position: relative;
+		display: grid;
+		grid-template-columns: 5rem minmax(0, 1fr);
+		gap: 1.25rem;
+	}
+	.job .bloom {
+		position: relative;
+		width: 5rem;
+		margin-top: -0.75rem;
+	}
+	.stem {
+		position: absolute;
+		left: 1.25rem;
+		top: 1.5rem;
+		width: 2.5rem;
+		height: 100%;
+	}
+	.job:last-child .stem {
+		height: calc(100% - 1.5rem);
+	}
+	.skill-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin-top: 0.9rem;
+	}
+	.skill-row li {
+		padding: 0.55rem 1.3rem;
+		background: var(--cream);
+		color: var(--ink);
+		font-weight: 700;
+		border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
+	}
+	.skill-row li:nth-child(even) {
+		border-radius: 1.6rem 0.4rem 1.6rem 1.6rem;
+	}
+</style>

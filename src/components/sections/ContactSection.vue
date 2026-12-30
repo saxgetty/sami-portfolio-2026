@@ -1,179 +1,186 @@
 <script setup lang="ts">
-import { onUnmounted, ref } from 'vue'
-import { EnvelopeIcon, ChatBubbleLeftRightIcon } from '@heroicons/vue/24/outline'
-import { CheckIcon } from '@heroicons/vue/24/solid'
+	import { nextTick, reactive, ref } from 'vue'
+	import { email, socials } from '@/data/portfolio'
+	import WaveBlooms from '../art/WaveBlooms.vue'
+	import WaveEdge from '../art/WaveEdge.vue'
 
-type FormStatus = 'idle' | 'sending' | 'success' | 'error' | 'dev'
+	type FieldName = 'name' | 'email' | 'message'
+	type FormStatus = 'idle' | 'sending' | 'success' | 'error' | 'dev'
 
-const formStatus = ref<FormStatus>('idle')
-const SUCCESS_MS = 2200
+	const status = ref<FormStatus>('idle')
+	const values = reactive<Record<FieldName, string>>({ name: '', email: '', message: '' })
+	const errors = reactive<Record<FieldName, string>>({ name: '', email: '', message: '' })
 
-let successResetTimer: ReturnType<typeof setTimeout> | null = null
+	const fields: { name: FieldName; label: string; type?: string; autocomplete?: string }[] = [
+		{ name: 'name', label: 'Name', type: 'text', autocomplete: 'name' },
+		{ name: 'email', label: 'Email', type: 'email', autocomplete: 'email' },
+		{ name: 'message', label: 'Message' },
+	]
 
-function clearSuccessTimer() {
-	if (successResetTimer !== null) {
-		clearTimeout(successResetTimer)
-		successResetTimer = null
-	}
-}
-
-function scheduleSuccessReset() {
-	clearSuccessTimer()
-	successResetTimer = setTimeout(() => {
-		formStatus.value = 'idle'
-		successResetTimer = null
-	}, SUCCESS_MS)
-}
-
-onUnmounted(clearSuccessTimer)
-
-async function onSubmit(e: Event) {
-	e.preventDefault()
-	const form = e.target as HTMLFormElement
-
-	if (import.meta.env.DEV) {
-		formStatus.value = 'dev'
-		return
+	function validate() {
+		errors.name = values.name.trim() ? '' : 'Enter your name.'
+		errors.email = /^\S+@\S+\.\S+$/.test(values.email.trim())
+			? ''
+			: 'Enter an email address, like name@example.com.'
+		errors.message = values.message.trim() ? '' : 'Enter a message.'
+		return fields.find((f) => errors[f.name])?.name
 	}
 
-	formStatus.value = 'sending'
-	try {
-		const data = new FormData(form)
-		const res = await fetch('/', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-			body: new URLSearchParams(data as never).toString(),
-		})
-		if (!res.ok) throw new Error('submit failed')
-		form.reset()
-		formStatus.value = 'success'
-		scheduleSuccessReset()
-	} catch {
-		formStatus.value = 'error'
+	async function onSubmit(e: Event) {
+		if (status.value === 'sending') return
+		const form = e.target as HTMLFormElement
+		status.value = 'idle'
+
+		const firstInvalid = validate()
+		if (firstInvalid) {
+			await nextTick()
+			document.getElementById(firstInvalid)?.focus()
+			return
+		}
+
+		if (import.meta.env.DEV) {
+			status.value = 'dev'
+			return
+		}
+
+		status.value = 'sending'
+		try {
+			const res = await fetch('/', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+				body: new URLSearchParams(new FormData(form) as never).toString(),
+			})
+			if (!res.ok) throw new Error('submit failed')
+			Object.assign(values, { name: '', email: '', message: '' })
+			status.value = 'success'
+		} catch {
+			status.value = 'error'
+		}
 	}
-}
 </script>
 
 <template>
-	<section id="contact" class="md:h-full md:min-h-0 md:overflow-y-auto bg-paper relative px-6 py-12 overflow-hidden">
-		<div class="max-w-5xl mx-auto relative z-10 md:h-full flex md:items-center">
-			<div class="w-full">
-			<!-- Header -->
-			<div class="text-center mb-8">
-				<div class="flex justify-center mb-4">
-					<span class="w-14 h-14 rounded-full bg-marigold flex items-center justify-center">
-						<EnvelopeIcon class="w-7 h-7 text-ink" />
-					</span>
-				</div>
-				<h2 class="text-5xl md:text-7xl font-bold text-ink">Get in Touch</h2>
+	<section id="contact" class="band band-contact contact" aria-labelledby="contact-title">
+		<WaveEdge shape="roll-back" />
+		<WaveBlooms
+			:flowers="[
+				{ x: 9, y: 0.3, big: true, petal: 'sun', middle: 'rust' },
+				{ x: 82, y: 0.25, petal: 'cream', middle: 'tangerine' },
+				{ x: 91, y: 0.6, big: true, petal: 'tangerine', middle: 'cream' },
+			]" />
+		<div class="wrap contact-grid">
+			<div>
+				<h2 id="contact-title" class="band-title">Get in touch</h2>
+				<h3 class="mt-10 text-2xl text-accent">Email me</h3>
+				<p class="mt-1">Drop me a line anytime.</p>
+				<a :href="`mailto:${email}`" class="link text-xl [overflow-wrap:anywhere]">{{ email }}</a>
+				<h3 class="mt-8 text-2xl text-accent">Let's connect</h3>
+				<p class="mt-1">Find me on social media.</p>
+				<ul role="list" class="mt-3 flex flex-wrap gap-3">
+					<li v-for="s in socials" :key="s.label">
+						<a :href="s.href" class="btn btn-outline">{{ s.label }}</a>
+					</li>
+				</ul>
 			</div>
-			
-			<div class="grid lg:grid-cols-2 gap-12 items-start">
-				<!-- Contact Info -->
-				<div class="space-y-6">
-					<div class="flex items-start gap-4">
-						<span class="w-10 h-10 rounded-full bg-marigold flex items-center justify-center flex-shrink-0">
-							<EnvelopeIcon class="w-5 h-5 text-ink" />
-						</span>
-						<div>
-							<h3 class="text-lg font-bold text-ink mb-1">Email Me</h3>
-							<p class="text-base text-ink/70 mb-1">Drop me a line anytime</p>
-							<a href="mailto:sax.freelances@gmail.com" class="text-terracotta text-base font-medium hover:underline">sax.freelances@gmail.com</a>
-						</div>
-					</div>
-					
-					<div class="flex items-start gap-4">
-						<span class="w-10 h-10 rounded-full bg-marigold flex items-center justify-center flex-shrink-0">
-							<ChatBubbleLeftRightIcon class="w-5 h-5 text-ink" />
-						</span>
-						<div>
-							<h3 class="text-lg font-bold text-ink mb-1">Let's Connect</h3>
-							<p class="text-base text-ink/70 mb-3">Find me on social media</p>
-							<div class="flex flex-wrap gap-2">
-								<a href="https://www.linkedin.com/in/sami-saxton-getty/" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sage text-white px-4 py-1.5 text-sm font-medium border-2 border-cocoa hover:shadow-lg transition-shadow">LinkedIn</a>
-								<a href="https://github.com/saxgetty" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sage text-white px-4 py-1.5 text-sm font-medium border-2 border-cocoa hover:shadow-lg transition-shadow">GitHub</a>
-								<a href="https://www.etsy.com/shop/saxfreelances" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sage text-white px-4 py-1.5 text-sm font-medium border-2 border-cocoa hover:shadow-lg transition-shadow">Etsy</a>
-								<a href="https://www.pinterest.com/saxfreelances/" target="_blank" rel="noopener noreferrer" class="rounded-full bg-sage text-white px-4 py-1.5 text-sm font-medium border-2 border-cocoa hover:shadow-lg transition-shadow">Pinterest</a>
-							</div>
-						</div>
-					</div>
+
+			<!-- Netlify Forms: enable in the Netlify UI and add a notification email -->
+			<form
+				name="contact"
+				method="POST"
+				data-netlify="true"
+				data-netlify-honeypot="bot-field"
+				class="panel band-code"
+				aria-labelledby="form-title"
+				novalidate
+				@submit.prevent="onSubmit">
+				<h3 id="form-title" class="text-3xl">Send a message</h3>
+				<p class="mt-1">All fields are required.</p>
+				<input type="hidden" name="form-name" value="contact" />
+				<p hidden>
+					<label>Do not fill: <input name="bot-field" type="text" tabindex="-1" autocomplete="off" /></label>
+				</p>
+
+				<div v-for="f in fields" :key="f.name" class="mt-5">
+					<label :for="f.name" class="font-bold">{{ f.label }}</label>
+					<component
+						:is="f.type ? 'input' : 'textarea'"
+						:id="f.name"
+						:name="f.name"
+						:type="f.type"
+						:rows="f.type ? undefined : 5"
+						:autocomplete="f.autocomplete"
+						:value="values[f.name]"
+						required
+						:aria-invalid="errors[f.name] ? 'true' : undefined"
+						:aria-describedby="errors[f.name] ? `${f.name}-error` : undefined"
+						class="field"
+						@input="values[f.name] = ($event.target as HTMLInputElement).value" />
+					<p v-if="errors[f.name]" :id="`${f.name}-error`" class="error">{{ errors[f.name] }}</p>
 				</div>
-				
-				<!-- Contact Form: Netlify Forms (enable in Netlify UI + add notification email) -->
-				<form
-					name="contact"
-					method="POST"
-					data-netlify="true"
-					data-netlify-honeypot="bot-field"
-					class="space-y-4"
-					@submit="onSubmit"
-				>
-					<input type="hidden" name="form-name" value="contact" />
-					<p class="hidden" aria-hidden="true">
-						<label>
-							Do not fill:
-							<input name="bot-field" type="text" tabindex="-1" autocomplete="off" />
-						</label>
+
+				<!-- aria-disabled, not disabled, so keyboard focus is not lost while sending -->
+				<button type="submit" class="btn mt-6 w-full" :aria-disabled="status === 'sending'">
+					{{ status === 'sending' ? 'Sending…' : 'Send message' }}
+				</button>
+
+				<!-- Always in the page, so screen readers announce what appears in it -->
+				<div role="status" class="font-bold">
+					<p v-if="status === 'success'" class="mt-4">Message sent. Thank you!</p>
+					<p v-else-if="status === 'error'" class="mt-4">
+						Your message didn't send. Try again, or email me at {{ email }}.
 					</p>
-					<div>
-						<label for="name" class="block text-base font-bold text-ink mb-1">Name</label>
-						<input
-							type="text"
-							id="name"
-							name="name"
-							required
-							placeholder="What should I call you?"
-							class="w-full px-4 py-3 rounded-xl bg-paper border-2 border-cocoa text-base text-ink placeholder:text-ink/40 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 transition-all"
-						/>
-					</div>
-					<div>
-						<label for="email" class="block text-base font-bold text-ink mb-1">Email</label>
-						<input
-							type="email"
-							id="email"
-							name="email"
-							required
-							placeholder="your@email.com"
-							class="w-full px-4 py-3 rounded-xl bg-paper border-2 border-cocoa text-base text-ink placeholder:text-ink/40 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 transition-all"
-						/>
-					</div>
-					<div>
-						<label for="message" class="block text-base font-bold text-ink mb-1">Message</label>
-						<textarea
-							id="message"
-							name="message"
-							rows="4"
-							required
-							placeholder="Tell me about your project..."
-							class="w-full px-4 py-3 rounded-xl bg-paper border-2 border-cocoa text-base text-ink placeholder:text-ink/40 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 transition-all resize-none"
-						></textarea>
-					</div>
-					<p v-if="formStatus === 'error'" class="text-base font-medium text-coral" role="alert">
-						Something went wrong. Try the email link on the left, or try again later.
-					</p>
-					<p v-else-if="formStatus === 'dev'" class="text-base font-medium text-ink/80" role="status">
+					<p v-else-if="status === 'dev'" class="mt-4">
 						Form submissions only work on the deployed Netlify site, not in local dev.
 					</p>
-					<button
-						type="submit"
-						:disabled="formStatus === 'sending' || formStatus === 'success'"
-						:class="[
-							'w-full py-3 rounded-xl text-lg font-bold font-display border-2 border-cocoa shadow-md transition-all flex items-center justify-center gap-2 min-h-[52px]',
-							formStatus === 'success'
-								? 'bg-forest text-white shadow-lg'
-								: 'bg-coral text-white hover:shadow-xl hover:-translate-y-1 disabled:opacity-60 disabled:pointer-events-none',
-						]"
-					>
-						<template v-if="formStatus === 'success'">
-							<CheckIcon class="w-8 h-8" aria-hidden="true" />
-							<span class="sr-only">Message sent</span>
-						</template>
-						<template v-else-if="formStatus === 'sending'">Sending…</template>
-						<template v-else>Send Message</template>
-					</button>
-				</form>
-			</div>
-			</div>
+				</div>
+			</form>
 		</div>
 	</section>
 </template>
+
+<style scoped>
+	.contact {
+		padding-bottom: 4rem;
+	}
+	.contact-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+		gap: 3rem clamp(2rem, 7vw, 6rem);
+	}
+	.panel {
+		padding: clamp(1.5rem, 4vw, 3rem);
+		background: var(--bg);
+		color: var(--fg);
+		border-radius: 5rem 2rem 2rem 2rem;
+	}
+	.panel h3 {
+		padding-left: 1rem;
+	}
+	.panel h3 + p {
+		padding-left: 1rem;
+	}
+	.field {
+		display: block;
+		width: 100%;
+		margin-top: 0.35rem;
+		padding: 0.75rem 1.1rem;
+		border: 2px solid var(--fg);
+		border-radius: 1.25rem;
+		background: transparent;
+		color: inherit;
+	}
+	.field:focus-visible {
+		border-radius: 1.25rem;
+	}
+	.field[aria-invalid] {
+		border-width: 4px;
+	}
+	.error {
+		margin-top: 0.4rem;
+		font-weight: 700;
+		color: #a32a12;
+	}
+	:root[data-theme='night'] .error {
+		color: #ffb59d;
+	}
+</style>

@@ -2,6 +2,10 @@
 
 https://sami-saxton-getty.netlify.app/
 
+## Editing content
+
+All text and links live in `src/data/portfolio.ts`. Colours and the night theme are at the top of `src/assets/style.css`.
+
 ## Setup
 
 Make sure to install the dependencies:
