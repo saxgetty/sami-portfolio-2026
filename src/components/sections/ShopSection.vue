@@ -1,111 +1,68 @@
 <script setup lang="ts">
-import { PaintBrushIcon, ArrowTopRightOnSquareIcon } from '@heroicons/vue/24/outline'
+	import { etsyUrl, wallpapers } from '@/data/portfolio'
+	import PhoneArt from '../art/PhoneArt.vue'
+	import WaveBlooms from '../art/WaveBlooms.vue'
+	import WaveEdge from '../art/WaveEdge.vue'
 </script>
 
 <template>
-	<section id="design" class="md:h-full md:min-h-0 md:overflow-y-auto bg-paper relative px-6 py-12 overflow-hidden">
-		<div class="max-w-5xl mx-auto relative z-10 md:h-full flex md:items-center">
-			<div class="w-full">
-			<!-- Header -->
-			<div class="text-center mb-8">
-				<div class="flex justify-center mb-4">
-					<span class="w-14 h-14 rounded-full bg-marigold flex items-center justify-center">
-						<PaintBrushIcon class="w-7 h-7 text-ink" />
-					</span>
-				</div>
-				<h2 class="text-5xl md:text-7xl font-bold text-ink">Design</h2>
-			</div>
-			
-			<!-- Products Grid -->
-			<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-				<div class="rounded-2xl shadow-md hover:shadow-lg transition-all bg-paper border-2 border-cocoa p-5 flex flex-col h-full">
-					<h3 class="text-xl font-bold text-ink mb-2">Halloween • Spooky • Fall Aesthetic | 31 + 1 Bonus iPhone Wallpapers | Phone Wallpapers</h3>
-					<div class="mt-auto">
-						<div class="flex flex-wrap gap-2 mb-4">
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Digital</span>
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Wallpaper</span>
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Halloween</span>
-						</div>
-						<div class="flex justify-end">
-							<a href="https://www.etsy.com/listing/1578724099/halloween-spooky-fall-aesthetic-o-31-1?sr_prefetch=0&pf_from=shop_home&ref=shop_home_active_1&dd=1&logging_key=31de2d56e4b8c8812b8416a68f9042086bddc0a5%3A1578724099" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-terracotta text-white px-4 py-2 text-sm font-display border-2 border-cocoa shadow-md hover:shadow-lg transition-all">
-								View <ArrowTopRightOnSquareIcon class="w-4 h-4" />
+	<section id="design" class="band band-design" aria-labelledby="design-title">
+		<WaveEdge />
+		<WaveBlooms
+			:flowers="[
+				{ x: 7, y: 0.4, big: true, petal: 'tangerine', middle: 'cream' },
+				{ x: 16, y: 0.35, petal: 'rust', middle: 'sun' },
+				{ x: 91, y: 0.3, big: true, petal: 'sun', middle: 'tangerine' },
+			]" />
+		<div class="wrap">
+			<h2 id="design-title" class="band-title">Design</h2>
+			<p class="lede mt-4">Phone wallpaper sets from my Etsy shop.</p>
+			<ul role="list" class="shelf">
+				<li v-for="w in wallpapers" :key="w.href" class="card">
+					<PhoneArt :name="w.art" />
+					<div>
+						<h3 class="text-[length:min(1.5rem,7.5vw)]">
+							<a :href="w.href" class="cover-link">
+								{{ w.name }}<span class="sr-only">, {{ w.count }}, on Etsy</span>
 							</a>
-						</div>
+						</h3>
+						<p class="mt-2 font-bold">{{ w.count }}</p>
+						<p class="mt-1">{{ w.tags.join(', ') }}</p>
 					</div>
-				</div>
-				
-				<div class="rounded-2xl shadow-md hover:shadow-lg transition-all bg-paper border-2 border-cocoa p-5 flex flex-col h-full">
-					<h3 class="text-xl font-bold text-ink mb-2">Groovy • Funky • Retro Aesthetic | 30 iPhone Wallpapers | Phone Wallpapers</h3>
-					<div class="mt-auto">
-						<div class="flex flex-wrap gap-2 mb-4">
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Digital</span>
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Wallpaper</span>
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Funky</span>
-						</div>
-						<div class="flex justify-end">
-							<a href="https://www.etsy.com/listing/1558804169/groovy-funky-retro-aesthetic-o-30-iphone?sr_prefetch=0&pf_from=shop_home&ref=shop_home_active_16&dd=1&logging_key=e431a1e5e2a5077ff98caea680b96e84faca6a3f%3A1558804169" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-terracotta text-white px-4 py-2 text-sm font-display border-2 border-cocoa shadow-md hover:shadow-lg transition-all">
-								View <ArrowTopRightOnSquareIcon class="w-4 h-4" />
-							</a>
-						</div>
-					</div>
-				</div>
-				
-				<div class="rounded-2xl shadow-md hover:shadow-lg transition-all bg-paper border-2 border-cocoa p-5 flex flex-col h-full">
-					<h3 class="text-xl font-bold text-ink mb-2">Halloween • Spooky • Fall Aesthetic | 3 iPhone Wallpapers | Phone Wallpapers</h3>
-					<div class="mt-auto">
-						<div class="flex flex-wrap gap-2 mb-4">
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Digital</span>
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Wallpaper</span>
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Halloween</span>
-						</div>
-						<div class="flex justify-end">
-							<a href="https://www.etsy.com/listing/1578735959/halloween-spooky-fall-aesthetic-o-3?sr_prefetch=0&pf_from=shop_home&ref=shop_home_active_6&dd=1&logging_key=4441a4cb33374c76f4397bd4b0be438fef76910b%3A1578735959" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-terracotta text-white px-4 py-2 text-sm font-display border-2 border-cocoa shadow-md hover:shadow-lg transition-all">
-								View <ArrowTopRightOnSquareIcon class="w-4 h-4" />
-							</a>
-						</div>
-					</div>
-				</div>
-				
-				<div class="rounded-2xl shadow-md hover:shadow-lg transition-all bg-paper border-2 border-cocoa p-5 flex flex-col h-full">
-					<h3 class="text-xl font-bold text-ink mb-2">Cute Aesthetic | 3 iPhone Wallpapers | Phone Wallpapers</h3>
-					<div class="mt-auto">
-						<div class="flex flex-wrap gap-2 mb-4">
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Digital</span>
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Wallpaper</span>
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Cute</span>
-						</div>
-						<div class="flex justify-end">
-							<a href="https://www.etsy.com/listing/1307414438/cute-aesthetic-3-iphone-wallpapers-phone?ref=shop_review" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-terracotta text-white px-4 py-2 text-sm font-display border-2 border-cocoa shadow-md hover:shadow-lg transition-all">
-								View <ArrowTopRightOnSquareIcon class="w-4 h-4" />
-							</a>
-						</div>
-					</div>
-				</div>
-				
-				<div class="rounded-2xl shadow-md hover:shadow-lg transition-all bg-paper border-2 border-cocoa p-5 flex flex-col h-full">
-					<h3 class="text-xl font-bold text-ink mb-2">Retro Aesthetic | 3 iPhone Wallpapers | Phone Wallpapers</h3>
-					<div class="mt-auto">
-						<div class="flex flex-wrap gap-2 mb-4">
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Digital</span>
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Wallpaper</span>
-							<span class="rounded-full bg-marigold text-ink px-2 py-1 text-xs border border-cocoa">Retro</span>
-						</div>
-						<div class="flex justify-end">
-							<a href="https://www.etsy.com/listing/1310192603/retro-aesthetic-3-iphone-wallpapers?ref=shop_review" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-terracotta text-white px-4 py-2 text-sm font-display border-2 border-cocoa shadow-md hover:shadow-lg transition-all">
-								View <ArrowTopRightOnSquareIcon class="w-4 h-4" />
-							</a>
-						</div>
-					</div>
-				</div>
-				
-				<div class="rounded-2xl shadow-md hover:shadow-lg transition-all bg-paper border-2 border-cocoa p-5 flex flex-col items-center justify-center text-center h-full">
-					<p class="text-base text-ink/70 mb-4">Browse my full collection</p>
-					<a href="https://www.etsy.com/shop/saxfreelances" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-coral text-white px-4 py-2 text-sm font-display border-2 border-cocoa shadow-md hover:shadow-lg transition-all">
-						Etsy Shop <ArrowTopRightOnSquareIcon class="w-4 h-4" />
-					</a>
-				</div>
-			</div>
-			</div>
+				</li>
+			</ul>
+			<p class="mt-14"><a :href="etsyUrl" class="btn">Browse my full Etsy collection</a></p>
 		</div>
 	</section>
 </template>
+
+<style scoped>
+	.shelf {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+		gap: 3rem 2rem;
+		margin-top: 3rem;
+	}
+	.card {
+		position: relative;
+		display: grid;
+		align-content: start;
+		gap: 1.5rem;
+		border-radius: 1.5rem;
+	}
+	.card a {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.18em;
+	}
+	.card:hover a {
+		text-decoration-thickness: 4px;
+	}
+	/* On phones, put the art beside the words so the list stays short */
+	@media (max-width: 40rem) {
+		.card {
+			grid-template-columns: min(6.5rem, 28vw) minmax(0, 1fr);
+			align-items: center;
+		}
+	}
+</style>

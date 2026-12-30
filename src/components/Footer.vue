@@ -3,9 +3,10 @@
 </script>
 
 <template>
-	<footer class="w-full bg-cocoa text-paper font-display font-bold text-base md:text-lg py-4 flex items-center justify-center border-t-4 border-cocoa shadow-inner">
-		<p class="text-center px-4">
-			&copy; {{ currentYear }} Sami Saxton-Getty. All rights reserved.
-		</p>
+	<footer class="band-contact bg-bg text-fg">
+		<div class="wrap flex flex-wrap items-center justify-between gap-4 pb-8">
+			<p>&copy; {{ currentYear }} Sami Saxton-Getty. All rights reserved.</p>
+			<a href="#welcome" class="link">Back to top</a>
+		</div>
 	</footer>
 </template>

@@ -1,29 +1,245 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&family=Righteous&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Base styles */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* ---------- Tokens ---------- */
+
+:root {
+	color-scheme: light;
+	--wave: clamp(2.5rem, 8vw, 8rem);
+	--sun: #f6b53c;
+	--rust: #b63a1b;
+	--tangerine: #e8702a;
+	--pink: #f7b9a8;
+	--cream: #fff3dc;
+	--plum: #43112b;
+	--moss: #4d5f1c;
+	--teal: #0f5753;
+	--ink: #35101a;
+
+	--hero-bg: var(--sun);
+	--hero-fg: var(--ink);
+	--stripe-1: var(--cream);
+	--stripe-2: var(--tangerine);
+	--stripe-3: var(--rust);
+	--stripe-4: var(--plum);
+	--code-bg: var(--cream);
+	--code-fg: var(--ink);
+	--design-bg: var(--pink);
+	--design-fg: var(--ink);
 }
 
-html, body {
-  font-family: 'Nunito', sans-serif;
-  line-height: 1.6;
-  color: #6B1E23;
-  background-color: #F5F0E3;
+:root[data-theme='night'] {
+	color-scheme: dark;
+	--hero-bg: #2c0d20;
+	--hero-fg: #ffe9c7;
+	--stripe-1: var(--sun);
+	--stripe-2: var(--tangerine);
+	--stripe-3: #c9462a;
+	--stripe-4: #7c2140;
+	--plum: #3d1a10;
+	--code-bg: #1f0c16;
+	--code-fg: #ffe9c7;
+	--design-bg: #45142b;
+	--design-fg: #ffe9c7;
+	--teal: #0a3937;
 }
 
-/* Big titles use Righteous font */
-h1, h2 {
-  font-family: 'Righteous', cursive;
+/* Every band sets its own colours. Everything inside reads --bg/--fg/--accent. */
+.band-hero,
+.site-header {
+	--bg: var(--hero-bg);
+	--fg: var(--hero-fg);
+	--accent: var(--hero-fg);
+	--on-accent: var(--hero-bg);
+}
+.band-experience {
+	--bg: var(--plum);
+	--fg: var(--cream);
+	--accent: var(--sun);
+	--on-accent: var(--ink);
+}
+.band-code {
+	--bg: var(--code-bg);
+	--fg: var(--code-fg);
+	--accent: var(--code-fg);
+	--on-accent: var(--code-bg);
+}
+.band-design {
+	--bg: var(--design-bg);
+	--fg: var(--design-fg);
+	--accent: var(--design-fg);
+	--on-accent: var(--design-bg);
+}
+.band-contact {
+	--bg: var(--teal);
+	--fg: var(--cream);
+	--accent: var(--sun);
+	--on-accent: var(--ink);
 }
 
-/* Smaller headings use Fredoka font */
-h3, h4 {
-  font-family: 'Fredoka', sans-serif;
+/* ---------- Base ---------- */
+
+@layer base {
+	html {
+		scroll-padding-top: 6rem;
+		-webkit-text-size-adjust: 100%;
+	}
+	html[data-text='large'] {
+		font-size: 118.75%;
+	}
+	html[data-text='larger'] {
+		font-size: 137.5%;
+	}
+	body {
+		@apply font-sans;
+		font-size: 1.125rem;
+		line-height: 1.6;
+		background: var(--teal);
+		overflow-x: clip;
+	}
+	h1,
+	h2,
+	h3 {
+		@apply font-display;
+		line-height: 1.08;
+		text-wrap: balance;
+		overflow-wrap: break-word;
+	}
+	/* The offset gap keeps the ring visible on filled buttons as well as on the page. */
+	:focus-visible {
+		outline: 3px solid var(--fg);
+		outline-offset: 3px;
+		border-radius: 0.5rem;
+	}
+}
+
+/* ---------- Shared pieces ---------- */
+
+@layer components {
+	.band {
+		position: relative;
+		background: var(--bg);
+		color: var(--fg);
+		padding-block: clamp(3.5rem, 8vw, 7rem) clamp(7rem, 15vw, 13rem);
+	}
+	.wrap {
+		width: 100%;
+		max-width: 84rem;
+		margin-inline: auto;
+		padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+	}
+	.band-title {
+		font-size: clamp(min(2.75rem, 12vw), 8vw, 5.5rem);
+	}
+	.lede {
+		font-size: 1.25rem;
+		max-width: 38rem;
+	}
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 3rem;
+		padding: 0.6rem 1.6rem;
+		border: 2px solid var(--accent);
+		border-radius: 2rem;
+		background: var(--accent);
+		color: var(--on-accent);
+		font-weight: 700;
+	}
+	.btn:hover {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.25em;
+	}
+	.btn-outline {
+		background: transparent;
+		border-color: var(--fg);
+		color: var(--fg);
+	}
+	.btn:focus-visible {
+		border-radius: 2rem;
+	}
+	.link {
+		display: inline-block;
+		padding-block: 0.4rem;
+		font-weight: 700;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.25em;
+	}
+	.link:hover {
+		text-decoration-thickness: 4px;
+	}
+	.pill {
+		border: 2px solid currentColor;
+		border-radius: 2rem;
+		padding: 0.2rem 0.9rem;
+		font-weight: 600;
+	}
+	/* One link covers its card, so the pointer target is big but there is one tab stop. */
+	.cover-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+	}
+}
+
+.skip-link {
+	position: fixed;
+	z-index: 60;
+	top: 0.75rem;
+	left: 0.75rem;
+	padding: 0.75rem 1.25rem;
+	border-radius: 2rem;
+	background: var(--ink);
+	color: var(--cream);
+	font-weight: 700;
+	transform: translateY(-200%);
+}
+.skip-link:focus {
+	transform: none;
+	outline: 3px solid var(--cream);
+	outline-offset: -6px;
+}
+
+/* ---------- Motion: opt-in only, short, and never looping ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+	html:not([data-motion='off']) {
+		scroll-behavior: smooth;
+	}
+	html:not([data-motion='off']) .stripe {
+		stroke-dasharray: 1;
+		animation: unroll 1.8s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+	}
+	html:not([data-motion='off']) .corner {
+		animation: appear 0.5s 0.7s backwards;
+	}
+	html:not([data-motion='off']) .art-hover {
+		transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+	}
+	html:not([data-motion='off']) .card:hover .art-hover {
+		transform: translateY(-0.5rem) rotate(-1.5deg);
+	}
+}
+@keyframes appear {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes unroll {
+	from {
+		stroke-dashoffset: 1;
+	}
+}
+
+/* Windows high contrast mode drops backgrounds, so give filled controls an edge. */
+@media (forced-colors: active) {
+	.card,
+	.panel {
+		border: 2px solid CanvasText;
+	}
 }

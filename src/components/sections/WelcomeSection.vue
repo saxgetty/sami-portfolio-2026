@@ -1,38 +1,102 @@
 <script setup lang="ts">
-import cartoonSami from '@/assets/images/Cartoon_Sam_V3_Pride.png'
+	import cartoonSami from '@/assets/images/Cartoon_Sam_V3_Pride.png'
+	import { socials, tags } from '@/data/portfolio'
+
+	// Concentric stripes that arch over the portrait, then sweep off the right edge.
+	const CX = 300
+	const CY = 300
+	const BEND = 300
+	const stripes = [167, 201, 235, 269].map((r, i) => ({
+		color: `var(--stripe-${i + 1})`,
+		delay: `${i * 0.12}s`,
+		d: `M${CX - r} 450 V${CY} A${r} ${r} 0 0 1 ${CX + r} ${CY} A${BEND - r} ${BEND - r} 0 0 0 ${CX + BEND} ${CY + BEND - r} H3200`,
+	}))
 </script>
 
 <template>
-	<section id="welcome" class="md:h-full md:min-h-0 md:overflow-y-auto bg-paper relative px-6 py-12 overflow-hidden">
-		<div class="max-w-5xl mx-auto relative z-10 md:h-full flex md:items-center">
-			<div class="grid lg:grid-cols-2 gap-8 items-center w-full">
-				<!-- Polaroid style image -->
-				<div class="relative order-2 lg:order-1">
-					<div class="w-full max-w-sm mx-auto bg-paper rounded-2xl border-4 border-cocoa shadow-xl rotate-[-2deg] p-3 pb-12">
-						<img :src="cartoonSami" alt="Cartoon illustration of Sami" class="w-full aspect-square object-cover rounded-lg" />
-					</div>
-					<div class="absolute -top-2 -right-2 w-full max-w-sm mx-auto aspect-[1/1.15] bg-paper rounded-2xl border-4 border-cocoa shadow-lg rotate-[2deg] z-[-1]"></div>
+	<section id="welcome" class="band band-hero hero" aria-labelledby="welcome-title">
+		<div class="wrap hero-grid">
+			<div class="hero-words">
+				<h1 id="welcome-title">Sami <span class="block">Saxton-Getty</span></h1>
+				<p class="mt-5 text-2xl font-bold sm:text-3xl">Frontend &amp; Quality Engineer</p>
+				<ul class="mt-6 flex flex-wrap gap-2" aria-label="A bit about me">
+					<li v-for="tag in tags" :key="tag" class="pill">{{ tag }}</li>
+				</ul>
+				<div class="mt-8 flex flex-wrap gap-3">
+					<a href="#work" class="btn">See my work</a>
+					<a href="#contact" class="btn btn-outline">Get in touch</a>
 				</div>
-				
-				<!-- Content -->
-				<div class="space-y-6 order-1 lg:order-2 text-center lg:text-left">
-					<h1 class="text-6xl md:text-8xl font-bold text-ink">Sami Saxton-Getty</h1>
-					<p class="text-xl md:text-2xl text-ink/80 font-medium">Frontend & Quality Engineer</p>
-					<div class="flex flex-wrap gap-2 justify-center lg:justify-start">
-						<span class="rounded-full bg-sage text-white px-4 py-1.5 text-sm font-medium border-2 border-cocoa shadow-sm">Frontend Developer</span>
-						<span class="rounded-full bg-sage text-white px-4 py-1.5 text-sm font-medium border-2 border-cocoa shadow-sm">UI/UX Designer</span>
-						<span class="rounded-full bg-sage text-white px-4 py-1.5 text-sm font-medium border-2 border-cocoa shadow-sm">Quality Engineer</span>
-						<span class="rounded-full bg-sage text-white px-4 py-1.5 text-sm font-medium border-2 border-cocoa shadow-sm">AuDHD</span>
-						<span class="rounded-full bg-sage text-white px-4 py-1.5 text-sm font-medium border-2 border-cocoa shadow-sm">Queer</span>
-					</div>
-					<div class="flex flex-wrap gap-5 justify-center lg:justify-start">
-						<a href="https://www.linkedin.com/in/sami-saxton-getty/" target="_blank" rel="noopener noreferrer" class="text-cocoa text-base font-display border-b-2 border-cocoa hover:text-terracotta hover:border-terracotta transition-colors">LinkedIn</a>
-						<a href="https://github.com/saxgetty" target="_blank" rel="noopener noreferrer" class="text-cocoa text-base font-display border-b-2 border-cocoa hover:text-terracotta hover:border-terracotta transition-colors">GitHub</a>
-						<a href="https://www.etsy.com/shop/saxfreelances" target="_blank" rel="noopener noreferrer" class="text-cocoa text-base font-display border-b-2 border-cocoa hover:text-terracotta hover:border-terracotta transition-colors">Etsy</a>
-						<a href="https://www.pinterest.com/saxfreelances/" target="_blank" rel="noopener noreferrer" class="text-cocoa text-base font-display border-b-2 border-cocoa hover:text-terracotta hover:border-terracotta transition-colors">Pinterest</a>
-					</div>
-				</div>
+				<ul class="mt-5 flex flex-wrap gap-x-6" aria-label="Find me online">
+					<li v-for="s in socials" :key="s.label">
+						<a :href="s.href" class="link">{{ s.label }}</a>
+					</li>
+				</ul>
+			</div>
+
+			<div class="arch">
+				<svg viewBox="0 0 600 450" aria-hidden="true" focusable="false">
+					<!-- Fills the corner between the portrait and the stripe curving away from it -->
+					<path class="corner" d="M448 298 H460 A140 140 0 0 0 600 440 V450 H448 Z" fill="var(--stripe-1)" />
+					<path
+						v-for="s in stripes"
+						:key="s.d"
+						class="stripe"
+						:d="s.d"
+						pathLength="1"
+						fill="none"
+						stroke-width="34.6"
+						:stroke="s.color"
+						:style="{ animationDelay: s.delay }" />
+				</svg>
+				<img
+					:src="cartoonSami"
+					width="512"
+					height="512"
+					alt="Cartoon portrait of Sami, with long brown hair, big round glasses and a rainbow-striped T-shirt" />
 			</div>
 		</div>
 	</section>
 </template>
+
+<style scoped>
+	.hero {
+		overflow-x: clip;
+		/* Arch feet land just under the edge of the next wave */
+		padding-block: clamp(1.5rem, 4vw, 4rem) calc(var(--wave) * 0.42);
+	}
+	.hero-grid {
+		display: grid;
+		gap: 2.5rem;
+		align-items: end;
+	}
+	h1 {
+		font-size: clamp(min(3rem, 13vw), 4.9vw, 4.5rem);
+		line-height: 0.98;
+	}
+	.arch {
+		position: relative;
+		width: min(100%, 40rem);
+		margin-inline: auto;
+	}
+	.arch svg {
+		width: 100%;
+		overflow: visible;
+	}
+	/* Matches the inner arch: 300 of the 600-wide viewBox, from y=150 to y=450 */
+	.arch img {
+		position: absolute;
+		left: 25%;
+		bottom: 0;
+		width: 50%;
+		height: auto;
+		border-radius: 50% 50% 0 0;
+	}
+	@media (min-width: 60rem) {
+		.hero-grid {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+		}
+		.hero-words {
+			padding-bottom: 5rem;
+		}
+	}
+</style>

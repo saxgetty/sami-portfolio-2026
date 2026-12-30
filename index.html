@@ -1,12 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<!-- <link rel="icon" type="image/svg+xml" href="/vite.svg" /> -->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Sami Saxton-Getty | Frontend &amp; Quality Engineer</title>
 		<meta
-			name="viewport"
-			content="width=device-width, initial-scale=1.0" />
-		<title>Vite + Vue + TS</title>
+			name="description"
+			content="Portfolio of Sami Saxton-Getty, a frontend and quality engineer and UI/UX designer. Experience, code projects, wallpaper designs and contact details." />
+		<meta property="og:title" content="Sami Saxton-Getty | Frontend &amp; Quality Engineer" />
+		<meta property="og:description" content="Experience, code projects, wallpaper designs and contact details." />
+		<meta property="og:type" content="website" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Caprasimo&display=swap" />
+		<script>
+			// Apply saved comfort settings before first paint (see src/composables/useComfort.ts)
+			;(function () {
+				var c = {}
+				try {
+					c = JSON.parse(localStorage.getItem('comfort') || '{}') || {}
+				} catch (e) {}
+				var dark = matchMedia('(prefers-color-scheme: dark)').matches
+				var d = document.documentElement.dataset
+				d.theme = c.theme === 'night' || (c.theme !== 'day' && dark) ? 'night' : 'day'
+				d.text = c.text || 'regular'
+				d.motion = c.motion || 'auto'
+			})()
+		</script>
 	</head>
 	<body>
 		<!-- Netlify parses this at deploy so Forms works with the Vue SPA -->
@@ -16,8 +39,12 @@
 			<textarea name="message"></textarea>
 		</form>
 		<div id="app"></div>
-		<script
-			type="module"
-			src="/src/main.ts"></script>
+		<noscript>
+			<p>
+				This site needs JavaScript to show its pages. You can reach Sami at
+				<a href="mailto:sax.freelances@gmail.com">sax.freelances@gmail.com</a>.
+			</p>
+		</noscript>
+		<script type="module" src="/src/main.ts"></script>
 	</body>
 </html>
